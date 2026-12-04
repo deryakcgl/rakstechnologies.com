@@ -1,2 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://rakstechnologies.com/</loc></url><url><loc>https://rakstechnologies.com/privacy.html</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://rakstechnologies.com/</loc></url>
+  <url><loc>https://rakstechnologies.com/privacy.html</loc></url>
+  <url><loc>https://rakstechnologies.com/services/custom-software-development.html</loc></url>
+  <url><loc>https://rakstechnologies.com/services/software-repair.html</loc></url>
+  <url><loc>https://rakstechnologies.com/services/workflow-automation.html</loc></url>
+  <url><loc>https://rakstechnologies.com/services/document-processing.html</loc></url>
+  <url><loc>https://rakstechnologies.com/services/api-integration.html</loc></url>
+  <url><loc>https://rakstechnologies.com/services/business-reporting.html</loc></url>
+</urlset>
