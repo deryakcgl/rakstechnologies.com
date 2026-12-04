@@ -1,417 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raks Technologies | Software for small businesses in Brooklyn</title>
-<meta name="description" content="Raks Technologies builds automation, AI tools and custom software for small businesses, and is developing Raks POS for independent restaurants and bars. Brooklyn, New York.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A9E'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='700' font-size='38' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --cobalt: #1E3A9E;
-    --cobalt-deep: #132A78;
-    --ink: #16193A;
-    --mist: #EEF1FA;
-    --lagoon: #E2F3F1;
-    --teal: #1D7F7B;
-    --stamp: #B8312F;
-    --paper: #FFFFFF;
-    --muted: #4A5070;
-    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-    --wrap: 1120px;
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: var(--display);
-    font-variation-settings: "opsz" 16;
-    font-size: 1.125rem;
-    line-height: 1.6;
-    color: var(--ink);
-    background: var(--paper);
-  }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--stamp); outline-offset: 3px; border-radius: 4px; }
-
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
-
-  /* Nav */
-  .nav {
-    background: var(--cobalt);
-    color: #fff;
-  }
-  .nav .wrap {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding-top: 18px;
-    padding-bottom: 18px;
-  }
-  .wordmark {
-    font-weight: 700;
-    font-variation-settings: "opsz" 48, "wdth" 85;
-    font-size: 1.35rem;
-    letter-spacing: -0.01em;
-    text-decoration: none;
-  }
-  .nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; font-size: 1rem; }
-  .nav ul a { text-decoration: none; opacity: 0.85; }
-  .nav ul a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-
-  /* Hero */
-  .hero {
-    background: var(--cobalt);
-    color: #fff;
-    padding: 56px 0 96px;
-    overflow: hidden;
-  }
-  .hero .wrap {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 56px;
-    align-items: start;
-  }
-  .hero h1 {
-    margin: 24px 0 24px;
-    font-weight: 750;
-    font-variation-settings: "opsz" 96, "wdth" 78;
-    font-size: clamp(2.8rem, 6.4vw, 5.2rem);
-    line-height: 0.98;
-    letter-spacing: -0.02em;
-    max-width: 11ch;
-  }
-  .hero p.lead {
-    font-size: 1.25rem;
-    max-width: 34rem;
-    margin: 0 0 36px;
-    color: #DCE3FA;
-  }
-  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
-  .btn {
-    display: inline-block;
-    padding: 14px 22px;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 1rem;
-    text-decoration: none;
-    border: 2px solid #fff;
-  }
-  .btn-solid { background: #fff; color: var(--cobalt-deep); }
-  .btn-solid:hover { background: var(--mist); }
-  .btn-line { color: #fff; }
-  .btn-line:hover { background: rgba(255,255,255,0.1); }
-
-  /* Receipt printer */
-  .printer { position: relative; width: min(360px, 100%); justify-self: end; }
-  .slot {
-    position: relative;
-    z-index: 2;
-    height: 22px;
-    border-radius: 11px;
-    background: var(--cobalt-deep);
-    box-shadow: inset 0 -4px 0 #0C1D58;
-  }
-  .paper-clip { overflow: hidden; margin: -11px 16px 0; padding-bottom: 12px; }
-  .receipt {
-    background: var(--paper);
-    color: #1C1F2E;
-    font-family: var(--mono);
-    font-size: 0.86rem;
-    line-height: 1.55;
-    padding: 30px 22px 34px;
-    --zz: 14px;
-    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--zz) 100%;
-            mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--zz) 100%;
-    animation: print 2.6s cubic-bezier(.3,.1,.3,1) 0.3s both;
-  }
-  .receipt .center { text-align: center; }
-  .receipt .shop { font-weight: 600; font-size: 0.95rem; }
-  .receipt hr { border: 0; border-top: 1.5px dashed #9AA0B8; margin: 12px 0; }
-  .receipt .row { display: flex; justify-content: space-between; gap: 12px; }
-  .receipt .row span:last-child { white-space: nowrap; }
-  .receipt .total { font-weight: 600; font-size: 0.95rem; }
-  .receipt .stamp {
-    display: inline-block;
-    color: var(--stamp);
-    border: 2px solid var(--stamp);
-    border-radius: 4px;
-    padding: 0 6px;
-    font-weight: 600;
-    font-size: 0.72rem;
-    transform: rotate(-4deg);
-  }
-  .receipt .thanks { margin-top: 14px; }
-
-  @keyframes print {
-    0%   { transform: translateY(-101%); }
-    18%  { transform: translateY(-80%); }
-    26%  { transform: translateY(-78%); }
-    46%  { transform: translateY(-52%); }
-    54%  { transform: translateY(-50%); }
-    74%  { transform: translateY(-22%); }
-    82%  { transform: translateY(-20%); }
-    100% { transform: translateY(0); }
-  }
-
-  /* Sections */
-  section { padding: 96px 0; }
-  h2 {
-    font-weight: 720;
-    font-variation-settings: "opsz" 72, "wdth" 82;
-    font-size: clamp(2rem, 4vw, 2.9rem);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    margin: 0 0 16px;
-  }
-  .intro { max-width: 38rem; color: var(--muted); margin: 0 0 48px; }
-
-  /* Services list */
-  .services dl { margin: 0; border-top: 2px solid var(--ink); }
-  .services .item {
-    display: grid;
-    grid-template-columns: minmax(200px, 0.9fr) 1.6fr;
-    gap: 32px;
-    padding: 26px 0;
-    border-bottom: 1px solid #C9CEE0;
-  }
-  .services dt {
-    font-weight: 680;
-    font-variation-settings: "opsz" 40, "wdth" 88;
-    font-size: 1.45rem;
-    line-height: 1.2;
-  }
-  .services dd { margin: 0; color: var(--muted); max-width: 36rem; }
-
-  /* Process */
-  .process { background: var(--mist); }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; counter-reset: step; }
-  .steps li { counter-increment: step; }
-  .steps li::before {
-    content: counter(step);
-    display: block;
-    font-weight: 750;
-    font-variation-settings: "opsz" 96, "wdth" 75;
-    font-size: 3.4rem;
-    line-height: 1;
-    color: var(--cobalt);
-    margin-bottom: 12px;
-  }
-  .steps h3 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 680; line-height: 1.25; }
-  .steps p { margin: 0; color: var(--muted); }
-
-  /* POS */
-  .pos { background: var(--lagoon); }
-  .pos .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
-  .pos .status {
-    display: inline-block;
-    margin: 0 0 20px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: var(--teal);
-    color: #fff;
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-  .pos .lead { color: var(--ink); max-width: 30rem; margin: 0 0 28px; }
-  .pos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
-  .pos li { padding-left: 22px; border-left: 4px solid var(--teal); }
-  .pos li strong { display: block; font-size: 1.15rem; font-weight: 680; }
-  .pos li span { color: var(--muted); }
-  .btn-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
-  .btn-teal:hover { background: #166865; border-color: #166865; }
-
-  /* About */
-  .about p { margin: 0 0 18px; max-width: 42rem; }
-  .about .meaning {
-    margin-top: 32px;
-    padding: 24px 28px;
-    background: var(--mist);
-    border-radius: 14px;
-    font-variation-settings: "opsz" 28;
-    font-size: 1.2rem;
-  }
-
-  /* Contact */
-  .contact { background: var(--cobalt); color: #fff; }
-  .contact .intro { color: #DCE3FA; }
-  .mail {
-    display: inline-block;
-    font-weight: 720;
-    font-variation-settings: "opsz" 96, "wdth" 80;
-    font-size: clamp(1.25rem, 5.4vw, 3.6rem);
-    line-height: 1.1;
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 8px;
-    word-break: break-word;
-  }
-  .contact .place { margin: 24px 0 0; color: #DCE3FA; }
-
-  footer { background: var(--cobalt-deep); color: #C5CEEE; font-size: 0.9rem; }
-  footer .wrap { padding-top: 22px; padding-bottom: 22px; }
-
-  /* Responsive */
-  @media (max-width: 880px) {
-    .hero .wrap, .pos .wrap { grid-template-columns: 1fr; gap: 48px; }
-    .printer { justify-self: start; }
-    .steps { grid-template-columns: 1fr; gap: 32px; }
-    .services .item { grid-template-columns: 1fr; gap: 6px; }
-    .nav ul li:not(:last-child) { display: none; }
-    section { padding: 72px 0; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .receipt { animation: none; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Raks Technologies is a Brooklyn-based software engineering company. Custom development, software repair, business automation, document processing, integrations and reporting.">
+  <meta name="theme-color" content="#faf8f3">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Raks Technologies | Custom Software Engineering</title>
+  <link rel="canonical" href="https://rakstechnologies.com/">
+  <link rel="icon" href="assets/raks-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="wordmark" href="#top">Raks Technologies</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#pos">Raks POS</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Software that keeps your business in step.</h1>
-        <p class="lead">Raks Technologies builds automation, AI tools and custom software for small businesses. Less copying, pasting and retyping. More time for your customers.</p>
-        <div class="actions">
-          <a class="btn btn-solid" href="mailto:derya@rakstechnologies.com?subject=Project%20inquiry">Email about a project</a>
-          <a class="btn btn-line" href="#pos">See Raks POS</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="container navigation">
+      <a class="brand" href="./" aria-label="Raks Technologies home">
+        <span class="logo-crop" aria-hidden="true"><img src="assets/raks-logo.png" alt="" width="1254" height="1254"></span>
+        <span class="brand-name">RAKS TECHNOLOGIES</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a><a href="#approach">Approach</a><a href="#products">Products</a><a href="#company">Company</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="signal"></span> SOFTWARE ENGINEERING / NEW YORK</p>
+          <h1>Software built<br>around <em>your<br class="hero-break"> business.</em></h1>
+          <p class="hero-intro">Raks Technologies designs and develops custom software, connects existing systems and automates the work that slows businesses down.</p>
+          <div class="actions"><a class="button primary" href="#contact">Discuss your project <span aria-hidden="true">↗</span></a><a class="button secondary" href="#services">Explore services <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/system.svg" width="720" height="630" alt="" fetchpriority="high">
+          <div class="visual-caption"><span>FIG. 01</span><span>CONNECTED SYSTEMS / CONCEPT STUDY</span></div>
         </div>
       </div>
+      <div class="container hero-strip"><span><i></i> Custom engineering</span><span><i></i> Systems integration</span><span><i></i> Business automation</span></div>
+    </section>
 
-      <div class="printer" role="img" aria-label="A printed receipt listing Raks Technologies services: workflow automation, document data, AI assistants, custom software, and Raks POS coming soon.">
-        <div class="slot"></div>
-        <div class="paper-clip">
-          <div class="receipt" aria-hidden="true">
-            <div class="center shop">RAKS TECHNOLOGIES LLC</div>
-            <div class="center">Brooklyn, New York</div>
-            <hr>
-            <div class="row"><span>ORDER #0001</span><span>12/2026</span></div>
-            <hr>
-            <div class="row"><span>Workflow automation</span><span>1</span></div>
-            <div class="row"><span>PDF to Excel / JSON</span><span>1</span></div>
-            <div class="row"><span>AI assistant</span><span>1</span></div>
-            <div class="row"><span>Custom software</span><span>1</span></div>
-            <div class="row"><span>Raks POS</span><span class="stamp">COMING SOON</span></div>
-            <hr>
-            <div class="row total"><span>BUSYWORK</span><span>0.00</span></div>
-            <div class="row"><span>TIME BACK</span><span>ALL YOURS</span></div>
-            <hr>
-            <div class="center thanks">THANK YOU</div>
-            <div class="center">derya@rakstechnologies.com</div>
-          </div>
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow light-label">01 / CAPABILITIES</p><h2>Engineering services<br>for real business needs.</h2></div>
+          <p>From repairing one failing integration to building a new internal application, each engagement starts with your requirements and ends with a defined deliverable.</p>
         </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="card-id">01 / BUILD</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m17 10-13 14 13 14m14-28 13 14-13 14M27 7l-6 34"/></svg></div>
+            <h3>Custom Software Development</h3><p>Internal applications, business tools and custom features designed for your processes and existing technology.</p><ul><li>Business applications</li><li>Custom scripts and tools</li></ul><div class="price">From <strong>$549</strong><a href="mailto:derya@rakstechnologies.com?subject=Custom%20software%20inquiry" aria-label="Request a quote for custom software development">↗</a></div>
+          </article>
+          <article class="service-card">
+            <span class="card-id">02 / REPAIR</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 24h8l4-10 8 20 5-10h9M6 9h36v30H6z"/></svg></div>
+            <h3>Software Diagnostics &amp; Repair</h3><p>Identify and resolve failures in existing applications, scripts and software integrations.</p><ul><li>Bug investigation and fixes</li><li>Integration troubleshooting</li></ul><div class="price">From <strong>$179</strong><a href="mailto:derya@rakstechnologies.com?subject=Software%20repair%20inquiry" aria-label="Request a quote for software diagnostics and repair">↗</a></div>
+          </article>
+          <article class="service-card">
+            <span class="card-id">03 / AUTOMATE</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="4" y="4" width="15" height="15"/><rect x="29" y="29" width="15" height="15"/><path d="M19 11h17v18m-7-7 7 7 7-7M11 19v17h18"/></svg></div>
+            <h3>Workflow Automation</h3><p>Replace repetitive manual processes with customer-specific automation that fits your daily operations.</p><ul><li>Spreadsheet and file workflows</li><li>Scheduled tasks and processing</li></ul><div class="price">From <strong>$229</strong><a href="mailto:derya@rakstechnologies.com?subject=Workflow%20automation%20inquiry" aria-label="Request a quote for workflow automation">↗</a></div>
+          </article>
+          <article class="service-card">
+            <span class="card-id">04 / EXTRACT</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 4h22l10 10v30H8zM30 4v10h10M14 22h20M14 30h20M14 38h11"/></svg></div>
+            <h3>Custom Document Processing</h3><p>Build software that extracts required fields from your documents and converts them into structured records.</p><ul><li>PDFs, forms and invoices</li><li>Excel, CSV and JSON outputs</li></ul><div class="price">From <strong>$349</strong><a href="mailto:derya@rakstechnologies.com?subject=Document%20processing%20inquiry" aria-label="Request a quote for custom document processing">↗</a></div>
+          </article>
+          <article class="service-card">
+            <span class="card-id">05 / CONNECT</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="9" cy="24" r="5"/><circle cx="39" cy="10" r="5"/><circle cx="39" cy="38" r="5"/><path d="M14 24h12m0 0 9-10m-9 10 9 10m-13-10 4 0"/></svg></div>
+            <h3>API &amp; Systems Integration</h3><p>Connect existing applications and databases so information moves between systems with less manual intervention.</p><ul><li>API development and integration</li><li>Data synchronization</li></ul><div class="price">From <strong>$449</strong><a href="mailto:derya@rakstechnologies.com?subject=API%20integration%20inquiry" aria-label="Request a quote for API and systems integration">↗</a></div>
+          </article>
+          <article class="service-card">
+            <span class="card-id">06 / MEASURE</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 5v38h38M11 35V23h7v12M23 35V13h7v22M35 35V7h7v28"/></svg></div>
+            <h3>Business Reporting &amp; Analytics</h3><p>Develop reporting tools that organize operational data and make important information easier to access.</p><ul><li>Custom dashboards and reports</li><li>Automated data consolidation</li></ul><div class="price">From <strong>$599</strong><a href="mailto:derya@rakstechnologies.com?subject=Business%20reporting%20inquiry" aria-label="Request a quote for business reporting and analytics">↗</a></div>
+          </article>
+        </div>
+        <p class="pricing-note">Starting prices are estimates for narrowly scoped custom engineering services. Final pricing, requirements and delivery terms are agreed in a written proposal before work begins.</p>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <section class="services" id="services">
-    <div class="wrap">
-      <h2>What Raks builds</h2>
-      <p class="intro">Practical software for the repetitive parts of running a small business, written mostly in Python and built to be simple for your team.</p>
-      <dl>
-        <div class="item">
-          <dt>Workflow automation</dt>
-          <dd>Scripts that handle the repetitive parts of your week: moving data between apps, building reports, renaming and sorting files.</dd>
-        </div>
-        <div class="item">
-          <dt>Document data extraction</dt>
-          <dd>Pull clean, structured data out of invoices, forms and PDFs, straight into Excel, Google Sheets or JSON.</dd>
-        </div>
-        <div class="item">
-          <dt>AI assistants</dt>
-          <dd>A chatbot or helper that answers questions from your own documents, set up so your team can actually use it.</dd>
-        </div>
-        <div class="item">
-          <dt>Custom software</dt>
-          <dd>Small, focused tools built around how your business already works, with a simple interface on top.</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="process" id="process">
-    <div class="wrap">
-      <h2>How a project works</h2>
-      <p class="intro">No long contracts or jargon. You know what you are getting before any work starts.</p>
-      <ol class="steps">
-        <li>
-          <h3>Tell me what slows you down</h3>
-          <p>A short call or email about the task you want off your plate.</p>
-        </li>
-        <li>
-          <h3>Get a written plan</h3>
-          <p>You see the scope, timeline and price before anything is built.</p>
-        </li>
-        <li>
-          <h3>Start using it</h3>
-          <p>I build it, show you how it works and stay available for questions.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="pos" id="pos">
-    <div class="wrap">
-      <div>
-        <p class="status">In development</p>
-        <h2>Raks POS</h2>
-        <p class="lead">A point-of-sale system for independent restaurants and bars, designed so anyone on your staff can pick it up quickly.</p>
-        <a class="btn btn-teal" href="mailto:derya@rakstechnologies.com?subject=Raks%20POS%20updates">Email me when it's ready</a>
+    <section class="section approach" id="approach">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">02 / HOW WE WORK</p><h2>Clear scope.<br>Careful execution.</h2></div><p>Engineering decisions are guided by the business requirement, the environment where the software will run and the people who will use it.</p></div>
+        <ol class="process-grid">
+          <li><span>01</span><h3>Discovery</h3><p>Understand the problem, requirements, existing systems and constraints.</p></li>
+          <li><span>02</span><h3>Scope &amp; design</h3><p>Define the solution, deliverables, estimate and acceptance criteria.</p></li>
+          <li><span>03</span><h3>Build &amp; verify</h3><p>Develop the software and test it against agreed requirements.</p></li>
+          <li><span>04</span><h3>Handover</h3><p>Deliver the solution, documentation and any agreed implementation support.</p></li>
+        </ol>
+        <div class="principles"><span>ENGINEERING PRINCIPLES</span><div>Secure by design <b>+</b> Maintainable code <b>+</b> Accessible interfaces</div></div>
       </div>
-      <ul>
-        <li><strong>Keeps taking orders offline</strong><span>When the internet drops, orders keep going. Everything syncs once you are back online.</span></li>
-        <li><strong>No special hardware</strong><span>Runs on the computers you already own, and finds your kitchen printers on the network without drivers.</span></li>
-        <li><strong>Set up in plain language</strong><span>Describe your menu and setup in your own words instead of filling in endless forms.</span></li>
-        <li><strong>AI that stays with you</strong><span>The AI features run locally on your own computer, so your data stays in your restaurant.</span></li>
-      </ul>
-    </div>
-  </section>
+    </section>
 
-  <section class="about" id="about">
-    <div class="wrap">
-      <h2>About</h2>
-      <p>I'm Derya Kocaoglu, the founder of Raks Technologies and a software developer in Brooklyn. I hold a B.S. in Computer Science and Information Security from John Jay College (CUNY), and most of my work is in backend Python, automation and applied AI.</p>
-      <p>I started Raks to build the kind of software small businesses actually need: focused, reliable and easy to use.</p>
-      <p class="meaning">Raks means dance in Turkish. Good software should feel like a good dance partner: it keeps pace with you instead of getting in your way.</p>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <h2>Let's talk</h2>
-      <p class="intro">Send a few lines about what you'd like to automate or build, and I'll reply by email.</p>
-      <a class="mail" href="mailto:derya@rakstechnologies.com">derya@rakstechnologies.com</a>
-      <p class="place">Brooklyn, New York</p>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">&copy; 2026 Raks Technologies LLC</div>
-</footer>
-
+    <section class="section product" id="products">
+      <div class="container product-layout">
+        <div class="product-text"><img class="pos-brand" src="assets/raks-logo.png" width="1254" height="1254" alt="Raks POS System logo" loading="lazy"><p class="eyebrow light-label">03 / PRODUCT DEVELOPMENT</p><div class="status"><span></span> In development</div><h2>Raks POS</h2><p class="product-lead">A point-of-sale system being developed for independent restaurants and bars.</p><p>Designed around everyday restaurant operations, with a focus on offline order continuity, familiar hardware and straightforward configuration.</p><ul class="feature-list"><li>Offline-first order processing</li><li>Existing hardware compatibility</li><li>Plain-language configuration</li><li>Local-first AI features</li></ul><p class="small-note">These are development goals. Raks POS is not currently available for purchase or licensing.</p></div>
+        <div class="product-visual"><img src="assets/pos.svg" width="720" height="530" alt="Abstract concept illustration of an order screen and kitchen printer"><span>RAKS POS / PRODUCT CONCEPT</span></div>
+      </div>
+    </section>
+    <section class="section company" id="company">
+      <div class="container company-layout"><div><p class="eyebrow light-label">04 / ABOUT RAKS</p><h2>Independent engineering.<br>Built in New York.</h2></div><div><p>Raks Technologies LLC is a Brooklyn-based software engineering company focused on custom development, automation and business systems integration.</p><p>Our work centers on software that fits the operating environment, is understandable to the people who depend on it and can be maintained as business requirements change.</p><p class="location"><span class="signal"></span> Brooklyn, New York, United States</p></div></div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="container contact-layout"><div><p class="eyebrow">05 / PROJECT INQUIRIES</p><h2>Let's discuss<br>your project.</h2></div><div><p>Tell us what you're building, what needs fixing or which process you want to automate. We can use that information to discuss scope and prepare a proposal.</p><a class="button primary" href="mailto:derya@rakstechnologies.com?subject=Project%20inquiry">Request a quote <span aria-hidden="true">↗</span></a><a class="email" href="mailto:derya@rakstechnologies.com">derya@rakstechnologies.com</a></div></div>
+    </section>
+  </main>
+  <footer><div class="container footer-layout"><a class="brand" href="./" aria-label="Raks Technologies home"><span class="logo-crop" aria-hidden="true"><img src="assets/raks-logo.png" alt="" width="1254" height="1254"></span><span class="brand-name">RAKS TECHNOLOGIES</span></a><p>© 2026 Raks Technologies LLC</p><div><a href="privacy.html">Privacy</a><a href="#main">Back to top ↑</a></div></div></footer>
 </body>
 </html>

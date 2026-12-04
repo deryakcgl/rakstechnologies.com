@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 630" fill="none">
+<defs>
+ <linearGradient id="line" x1="50" y1="30" x2="700" y2="610" gradientUnits="userSpaceOnUse"><stop stop-color="#b17e42"/><stop offset=".45" stop-color="#387785"/><stop offset="1" stop-color="#223d5d"/></linearGradient>
+ <linearGradient id="top" x1="180" y1="100" x2="565" y2="380" gradientUnits="userSpaceOnUse"><stop stop-color="#e6eff0"/><stop offset="1" stop-color="#a6c5ce"/></linearGradient>
+ <linearGradient id="face" x1="150" y1="260" x2="540" y2="530" gradientUnits="userSpaceOnUse"><stop stop-color="#abc7c5"/><stop offset="1" stop-color="#6b93a0"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#8fbbc2" stop-opacity=".18"/><stop offset="1" stop-color="#f9f6ef" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#7b8e9b" stroke-opacity=".12" stroke-width=".8"/></pattern>
+</defs>
+<path d="M0 0h720v630H0z" fill="url(#grid)"/>
+<circle cx="371" cy="308" r="303" fill="url(#halo)"/>
+<g stroke="#6d8b94" opacity=".22"><circle cx="359" cy="312" r="244"/><circle cx="359" cy="312" r="192" stroke-dasharray="3 12"/><path d="M359 55v514M102 312h514M166 119l386 386M166 505l386-386"/></g>
+<g stroke="#6d8b94" stroke-width="1.2"><path d="m70 383 289 167 289-167M70 345l289 167 289-167M70 421l289 167 289-167M112 361v87M606 361v87"/><path d="M87 203h45l70 40m430-64h-65l-70 41M94 496h55l67-39m397 48h-61l-62-42" stroke-dasharray="4 5"/></g>
+<g stroke="url(#line)" stroke-width="1.4">
+ <path d="m359 180 221 128v66L359 502 138 374v-66z" fill="url(#face)"/><path d="m138 308 221 128 221-128M359 436v66"/>
+ <path d="m359 180 221 128-221 128-221-128z" fill="url(#top)"/>
+ <path d="m359 203 181 105-181 105-181-105z" opacity=".45"/>
+ <path d="m359 228 143 80-143 81-143-81z" fill="#b3cdd2"/>
+ <path d="m359 267 73 41-73 41-73-41z" fill="#f8f2db" stroke="#bd985d"/>
+ <path d="m359 267 73 41v24l-73 42-73-42v-24" fill="#799aa3" fill-opacity=".35"/>
+ <path d="m286 308 73 41 73-41m-73 41v25"/>
+ <path d="m359 228 0-58m0 219v32m143-113 38-21m-324 21-38-21" stroke-dasharray="4 4"/>
+ <path d="m359 113 139 80v38L359 311 220 231v-38z" fill="#b9ced4" fill-opacity=".92"/>
+ <path d="m359 113 139 80-139 80-139-80z" fill="#d9e5e5"/><path d="M359 273v38"/>
+ <path d="m359 137 98 56-98 56-98-56z" fill="#eef3ef"/><path d="m359 163 54 30-54 30-54-30z" fill="#91b4ba" fill-opacity=".24"/>
+ <path d="m278 184 33 19 30-17 25 14 57-32M359 137v31m98 25-44 0m-54 56v-26" opacity=".8"/>
+ <g fill="#a97c44" stroke="none"><circle cx="311" cy="203" r="3"/><circle cx="341" cy="186" r="3"/><circle cx="366" cy="200" r="3"/><circle cx="423" cy="168" r="3"/></g>
+ <path d="m359 49 59 34v36l-59 34-59-34V83z" fill="#dce9e8" fill-opacity=".96"/><path d="m300 83 59 34 59-34m-59 34v36"/>
+ <path d="m359 64 33 19-33 19-33-19z" fill="#f5ead6" stroke="#ba985e"/>
+</g>
+<g stroke="#8b744f" stroke-width="1.2"><path d="M42 197h85l62 43M43 211h53M678 168h-90l-84 48M677 182h-59M42 495h91l73-42M678 514h-99l-75-48"/><circle cx="189" cy="240" r="4" fill="#ae8550"/><circle cx="504" cy="216" r="4" fill="#ae8550"/><circle cx="206" cy="453" r="4" fill="#ae8550"/><circle cx="504" cy="466" r="4" fill="#ae8550"/></g>
+<g font-family="monospace" font-size="10" fill="#49666f" letter-spacing="1.5"><text x="42" y="185">INPUT / 01</text><text x="678" y="156" text-anchor="end">LOGIC / 02</text><text x="42" y="483">DATA / 03</text><text x="678" y="502" text-anchor="end">OUTPUT / 04</text></g>
+<g stroke="#77929b" stroke-width="1.5" opacity=".65"><path d="M12 32V12h20M688 12h20v20M708 598v20h-20M32 618H12v-20"/></g>
+</svg>
